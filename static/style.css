@@ -1,0 +1,21 @@
+.container{
+    width: 100%;
+}
+#bookReviews{
+    width: 100%;
+}
+#tableHeader{
+    background: #000;
+    color: #fff;
+    border: 4px solid #fff;
+    font-size: 2rem;
+}
+tbody{
+    background: #fff;
+    color: #000;
+}
+#book td{
+    border: 2px solid black;
+    padding: 20px;
+
+}

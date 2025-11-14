@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+             <meta http-equiv="X-UA-Compatible" content="ie=edge">
+                         <title>Book Reviews</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <div class="container">
+      <h1 id="heading">Book Reviews</h1>
+      <form action="/" method="GET">
+          <input type="text" name="query" id="queryTitle" placeholder="Enter book title" value="{{ search_query | default('', true) }}" autocomplete="off">
+          <input type='submit' value="Search">
+      </form>
+      {% if not search_query %}
+      
+        <p>Please search for a book</p>
+        {% endif %}
+      {% if search_query %}
+        <p id="results">Found {{books | length }} results for "{{ search_query }}"</p>
+    {% endif %}
+
+      <table id="bookReviews">
+          <thead id="tableHeader">
+              <tr>
+                  <th>Book Cover</th>
+                  <th>Book title</th>
+                  <th>Author</th>
+                  <th>Subjects</th>
+              </tr>
+          </thead>
+          <tbody>
+    {% for book in books %}
+    <tr id="book">
+
+        <td>
+            {% if book.cover_i %}
+                <img src="https://covers.openlibrary.org/b/id/{{ book.cover_i }}-M.jpg" alt="{{ book.title }} cover" width="100">
+            {% else %}
+                (No Cover Available)
+            {% endif %}
+        </td>
+
+        <td id="title">{{ book.title }}</td>
+
+        <td id="author">
+            {% if book.author_name %}
+                {{ book.author_name[0] }}
+            {% else %}
+                (Unknown Author)
+            {% endif %}
+        </td>
+
+       <td id="subjects">
+    {% if book.subject %}
+        {{ book.subject[:5] | join(", ") }}
+    {% else %}
+        (No subjects listed)
+    {% endif %}
+</td>
+    </tr>
+    {% endfor %}
+</tbody>
+
+
+
+      </table>
+
+  </div>
+  <script>
+      window.addEventListener('pageshow', function(event) {
+        // Check if the page is being loaded from the back-forward cache
+        if (event.persisted) {
+          // If so, find the input and clear its value
+          document.getElementById('queryTitle').value = '';
+        }
+      });
+    </script>
+
+</body>
+</html>
